@@ -1,0 +1,67 @@
+# Mergify merge queue for mnemom/skills. Trimmed from mnemom-website/.mergify.yml:
+# one queue, no ADW priority tiers, no urgent queue, no Lighthouse/e2e/preview checks
+# (this repo is markdown only). Needs the Mergify GitHub App installed on this repo.
+shared:
+  checks_green: &checks-green
+    and:
+      - check-success = Lint
+      - check-success = Links
+      - check-success = Skill frontmatter
+      - check-success = secret-scan
+  # Workflow/CI changes are NEVER-AUTO: a human merges them.
+  merge_sensitive_pr: &merge-sensitive-pr files ~= ^(\.github/(workflows|actions)/|\.mergify\.yml$)
+
+queue_rules:
+  - name: default
+    merge_method: squash
+    update_method: rebase
+    checks_timeout: 30 minutes
+    merge_conditions:
+      - base = main
+      - *checks-green
+
+priority_rules:
+  - name: dependabot
+    conditions:
+      - author ~= dependabot
+    priority: 1000
+
+commands_restrictions:
+  queue:
+    conditions:
+      - sender-permission >= write
+  dequeue:
+    conditions:
+      - sender-permission >= write
+  requeue:
+    conditions:
+      - sender-permission >= write
+
+pull_request_rules:
+  - name: Queue ready PRs
+    conditions:
+      - base = main
+      - *checks-green
+      - -conflict
+      - -draft
+      - -author ~= dependabot
+      - -label = adw:needs-human
+      - -label = adw:freeze
+      - -label = adw:sensitive-merge
+      - not: *merge-sensitive-pr
+    actions:
+      queue:
+        name: default
+
+  - name: Auto-approve and queue Dependabot patch/minor updates
+    conditions:
+      - author ~= dependabot
+      - *checks-green
+      - -title ~= ^Bump .+ from \S+ to [0-9]+\.0\.0
+      - not: *merge-sensitive-pr
+    actions:
+      review:
+        type: APPROVE
+        message: "Auto-approved by Mergify: patch/minor action update."
+      queue:
+        name: default

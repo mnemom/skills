@@ -1,0 +1,7 @@
+{
+  "ignorePatterns": [
+    { "pattern": "^https://docs\\.mnemom\\.ai/mcp$" }
+  ],
+  "retryOn429": true,
+  "aliveStatusCodes": [200, 206]
+}
