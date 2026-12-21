@@ -1,0 +1,6 @@
+# Prose repo: long lines, inline HTML and a non-H1 first line are fine.
+config:
+  MD013: false
+  MD033: false
+  MD034: false
+  MD041: false

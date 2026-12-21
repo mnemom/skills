@@ -1,0 +1,6 @@
+# NEVER-AUTO paths (same owners as mnemom-website). Everything else has no code owner.
+/.github/workflows/  @wassimwehbi-mnemom @keith-mnemom @alexgarden-mnemom @shraddha-mnemom
+/.github/dependabot.yml  @wassimwehbi-mnemom @keith-mnemom @alexgarden-mnemom @shraddha-mnemom
+/.github/CODEOWNERS  @wassimwehbi-mnemom @keith-mnemom @alexgarden-mnemom @shraddha-mnemom
+/.mergify.yml  @wassimwehbi-mnemom @keith-mnemom @alexgarden-mnemom @shraddha-mnemom
+/scripts/  @wassimwehbi-mnemom @keith-mnemom @alexgarden-mnemom @shraddha-mnemom
